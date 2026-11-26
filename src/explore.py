@@ -33,7 +33,7 @@ def plot_series(daily):
 
 def plot_weekday(daily):
     """Average sales by weekday, relative to the overall mean."""
-    by_day = daily.groupby(daily.index.weekday).mean() / daily.mean()
+    by_day = daily.groupby(daily.index.day_of_week).mean() / daily.mean()
     plt.figure(figsize=(7, 4))
     plt.bar(DAY_NAMES, by_day.values, color="#3b82f6")
     plt.axhline(1, color="#f97316", linestyle="--")
