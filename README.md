@@ -2,11 +2,11 @@
 
 
 
-Forecasting total daily sales of an Ecuadorian retail chain 30 days ahead:
+\*\*Live demo:\*\* https://favorita-forecast-dm.streamlit.app/
 
-baselines, Holt-Winters, SARIMA and gradient boosting with calendar features,
 
-evaluated with walk-forward validation, plus a Streamlit dashboard.
+
+Forecasting total daily sales of an Ecuadorian retail chain 30 days ahead: baselines, Holt-Winters, SARIMA and gradient boosting with calendar features, evaluated with walk-forward validation, plus a Streamlit dashboard.
 
 
 
@@ -14,11 +14,7 @@ evaluated with walk-forward validation, plus a Streamlit dashboard.
 
 
 
-Dataset: Kaggle competition "Store Sales - Time Series Forecasting"
-
-(Favorita). Raw files are not included. 54 stores, 33 product families,
-
-2013-01-01 to 2017-08-15. Sales are summed into one daily series (1,688 days).
+Dataset: Kaggle competition "Store Sales - Time Series Forecasting" (Favorita). Raw files are not included. 54 stores, 33 product families, 2013-01-01 to 2017-08-15. Sales are summed into one daily series (1,688 days).
 
 
 
@@ -28,13 +24,9 @@ Dataset: Kaggle competition "Store Sales - Time Series Forecasting"
 
 \- The split is by time, never random: models learn only from the past.
 
-\- Dec 25 is missing in the data (shops closed) and was filled with zero.
+\- Dec 25 is missing in the data (shops closed) and was filled with zero. Jan 1 has almost no sales. Both are handled as calendar features.
 
-&#x20; Jan 1 has almost no sales. Both are handled as calendar features.
-
-\- Boosting predicts the ratio of a day's sales to the mean of the 28 days
-
-&#x20; before the forecast origin, which removes the trend from the task.
+\- Boosting predicts the ratio of a day's sales to the mean of the 28 days before the forecast origin, which removes the trend from the task.
 
 
 
@@ -78,11 +70,7 @@ One window can be lucky, so 8 consecutive 30-day windows were evaluated:
 
 
 
-Boosting is consistently a bit better than the baselines, not twice as good
-
-(3.3% was a favourable window). The mean MAPE is not reported: the window
-
-containing Jan 1 has errors above 300% because sales are close to zero.
+Boosting is consistently a bit better than the baselines, not twice as good (3.3% was a favourable window). The mean MAPE is not reported: the window containing Jan 1 has errors above 300% because sales are close to zero.
 
 
 
@@ -98,23 +86,23 @@ containing Jan 1 has errors above 300% because sales are close to zero.
 
 src/
 
-├── data.py        # loading, daily aggregation
+&#x20; data.py         loading, daily aggregation
 
-├── explore.py     # trend, seasonality, holidays
+&#x20; explore.py      trend, seasonality, holidays
 
-├── split.py       # time-based split
+&#x20; split.py        time-based split
 
-├── baseline.py    # naive baselines and metrics
+&#x20; baseline.py     naive baselines and metrics
 
-├── classical.py   # Holt-Winters, SARIMA
+&#x20; classical.py    Holt-Winters, SARIMA
 
-├── boosting.py    # boosting with calendar features
+&#x20; boosting.py     boosting with calendar features
 
-├── walkforward.py # multi-window evaluation
+&#x20; walkforward.py  multi-window evaluation
 
-└── export.py      # small files for the dashboard
+&#x20; export.py       small files for the dashboard
 
-app.py             # Streamlit dashboard
+app.py            Streamlit dashboard
 
 ```
 
@@ -140,13 +128,7 @@ pip install -r requirements.txt
 
 
 
-Put train.csv and holidays\_events.csv into data/, then run
-
-python -m src.baseline, classical, boosting, walkforward, export,
-
-and streamlit run app.py. The dashboard needs only data/daily\_sales.csv
-
-and data/forecast.csv, which are included.
+Put train.csv and holidays\_events.csv into data/, then run: python -m src.baseline, classical, boosting, walkforward, export, and streamlit run app.py. The dashboard needs only data/daily\_sales.csv and data/forecast.csv, which are included.
 
 
 
@@ -154,13 +136,9 @@ and data/forecast.csv, which are included.
 
 
 
-\- Only one winter window (Dec-Jan) was evaluated, so Christmas behaviour is
+\- Only one winter window (Dec-Jan) was evaluated, so Christmas behaviour is not reliably measured.
 
-&#x20; not reliably measured.
-
-\- Single-day boosting forecasts can show spikes (for example paydays
-
-&#x20; totals are more reliable than individual days.
+\- Single-day boosting forecasts can show spikes (for example paydays); totals are more reliable than individual days.
 
 \- No prediction intervals; SARIMA settings were not tuned.
 
