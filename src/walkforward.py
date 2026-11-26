@@ -63,7 +63,9 @@ def main():
     results = pd.DataFrame(rows)
     results.to_csv("outputs/walkforward.csv", index=False)
 
-    summary = results.groupby("model")[["MAE", "MAPE"]].agg(["mean", "std"]).round(1)
+    summary = results.groupby("model")[["MAE", "MAPE"]].agg(["mean", "median"]).round(1)
+    print("\n=== MAPE by window ===")
+    print(results.pivot(index="window", columns="model", values="MAPE").round(1))
     print("\n=== Mean and spread over windows ===")
     print(summary)
 
